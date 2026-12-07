@@ -1,0 +1,282 @@
+---
+title: "ggstream"
+subtitle: "R Tip of the Day"
+author: "Sophie Saxton"
+format: 
+  revealjs:
+    incremental: true
+    slide-number: true
+    chalkboard:
+      buttons: true
+    preview-links: auto
+editor_options:
+  chunk_output_type: console
+---
+
+## What is ggstream?
+
+ - creates streamplots/streamgraphs
+ - stacked area plot, mainly used for time series
+ 
+## Dataset - babynames
+
+```{r}
+remotes::install_github("davidsjoberg/ggstream")
+library(babynames)
+library(tidyverse)
+library(ggstream)
+library(ggplot2)
+library(dplyr)
+library(tidyr)
+babynames
+```
+
+## Required Inputs
+
+- a numeric variable for the X axis. Usually it provides time.
+- a numeric variable for the Y axis: this is the variable we are studying
+- a categorical variable: each group will be plotted as a distinct shape
+
+## Basic Usage - Default Mirror Shape
+
+```{.r code-line-numbers="1|2-3|5-6"}
+pod <- babynames |>
+  filter(name %in% c("Sophia", "Dana", "Britta", "Mehsa", "Izabella", "Carlie", "Grace", "Glory", "Elizabeth", "Lidia"), sex == "F")
+
+ggplot(pod, aes(year, n, fill = name)) + 
+  geom_stream(type = "mirror")
+```
+
+## Basic Usage - Default Mirror Shape
+```{r}
+pod <- babynames |>
+  filter(name %in% c("Sophia", "Dana", "Britta", "Mehsa", "Izabella", "Carlie", "Grace", "Glory", "Elizabeth", "Lidia"), sex == "F")
+
+ggplot(pod, aes(year, n, fill = name)) + 
+  geom_stream(type = "mirror")
+```
+
+## Ridge Shape
+```{.r code-line-numbers="|2"}
+ggplot(pod, aes(year, n, fill = name)) + 
+  geom_stream(type = "ridge")
+```
+
+## Ridge Shape
+```{r}
+ggplot(pod, aes(year, n, fill = name)) + 
+  geom_stream(type = "ridge")
+```
+
+## Proportional Shape
+```{.r code-line-numbers="|2"}
+ggplot(pod, aes(year, n, fill = name)) + 
+  geom_stream(type = "proportional")
+```
+
+## Proportional Shape
+```{r}
+ggplot(pod, aes(year, n, fill = name)) + 
+  geom_stream(type = "proportional")
+```
+
+## Bandwith Adjustments
+
+Banwith adjusts the "bumpiness" of the plot. The lower the bandwith, the bumpier the plot is. Ranges from 0.1 - 2, default is 0.75.
+
+## Bandwith Adjustments
+```{.r code-line-numbers="|2"}
+ggplot(pod, aes(year, n, fill = name)) + 
+  geom_stream(bw = 0.2, type = "mirror") 
+```
+
+## Bandwith Adjustments
+```{r}
+ggplot(pod, aes(year, n, fill = name)) + 
+  geom_stream(bw = 0.5, type = "mirror") 
+```
+
+## Bandwith Adjustments
+```{.r code-line-numbers="|2"}
+ggplot(pod, aes(year, n, fill = name)) + 
+  geom_stream(bw = 0.75, type = "mirror") 
+```
+
+## Bandwith Adjustments
+```{r}
+ggplot(pod, aes(year, n, fill = name)) + 
+  geom_stream(bw = 0.75, type = "mirror") 
+```
+
+## Bandwith Adjustments
+```{.r code-line-numbers="|2"}
+ggplot(pod, aes(year, n, fill = name)) + 
+  geom_stream(bw = 1.5, type = "mirror") 
+```
+
+## Bandwith Adjustments
+```{r}
+ggplot(pod, aes(year, n, fill = name)) + 
+  geom_stream(bw = 1.5, type = "mirror") 
+```
+
+## Changing Colors
+```{.r code-line-numbers="1-2|5"}
+colors <- c("#c7279c", "#a16a8b", "#7ffc25", "#e88f83", "#5ff1fe", "#5a0681", "#d7e9c8",  "#b1d9d1", "#7f702a","#146875" ) 
+
+ggplot(pod, aes(year, n, fill = name)) + 
+  geom_stream(type = "mirror") +
+  scale_fill_manual(values = colors)
+```
+
+## Changing Colors
+```{r}
+colors <- c("#c7279c", "#a16a8b", "#7ffc25", "#e88f83", "#5ff1fe", "#5a0681", "#d7e9c8",  "#b1d9d1", "#7f702a","#146875" ) 
+
+ggplot(pod, aes(year, n, fill = name)) + 
+  geom_stream(type = "mirror") +
+  scale_fill_manual(values = colors)
+```
+
+## Changing Colors
+
+```{.r code-line-numbers="|4"}
+colors <- c("#c7279c", "#a16a8b", "#7ffc25", "#e88f83", "#5ff1fe", "#5a0681", "#d7e9c8",  "#b1d9d1","#7f702a","#146875" ) 
+
+ggplot(pod, aes(year, n, fill = name)) + 
+  geom_stream(color = "black", lwd = 0.25, type = "mirror") +
+  scale_fill_manual(values = colors)
+```
+
+## Changing Colors
+```{r}
+colors <- c("#c7279c", "#a16a8b", "#7ffc25", "#e88f83", "#5ff1fe", "#5a0681", "#d7e9c8",  "#b1d9d1","#7f702a","#146875" ) 
+
+ggplot(pod, aes(year, n, fill = name)) + 
+  geom_stream(color = "black", lwd = 0.25, type = "mirror") +
+  scale_fill_manual(values = colors)
+```
+
+## Changing Colors
+
+```{.r code-line-numbers="|4"}
+colors <- c("#c7279c", "#a16a8b", "#7ffc25", "#e88f83", "#5ff1fe", "#5a0681", "#d7e9c8",  "#b1d9d1","#7f702a","#146875" ) 
+
+ggplot(pod, aes(year, n, fill = name)) + 
+  geom_stream(color = "black", lwd = 1, type = "mirror") +
+  scale_fill_manual(values = colors)
+```
+
+## Changing Colors
+
+```{r}
+colors <- c("#c7279c", "#a16a8b", "#7ffc25", "#e88f83", "#5ff1fe", "#5a0681", "#d7e9c8",  "#b1d9d1","#7f702a","#146875" ) 
+
+ggplot(pod, aes(year, n, fill = name)) + 
+  geom_stream(color = "black", lwd = 1, type = "mirror") +
+  scale_fill_manual(values = colors)
+```
+
+## Sorting
+
+You can sort the groups in stacking for streamplots. There are 3 options: default (none), onset, and inside_out.
+
+## Sorting - none
+```{.r code-line-numbers="|2"}
+ggplot(pod, aes(year, n, fill = name)) +
+  geom_stream(sorting = "none") 
+```
+
+## Sorting - none
+```{r}
+ggplot(pod, aes(year, n, fill = name)) +
+  geom_stream(sorting = "none") 
+```
+
+## Sorting - onset
+```{.r code-line-numbers="|2"}
+ggplot(pod, aes(year, n, fill = name)) +
+  geom_stream(sorting = "onset") 
+```
+
+## Sorting - onset
+```{r}
+ggplot(pod, aes(year, n, fill = name)) +
+  geom_stream(sorting = "onset") 
+```
+
+## Sorting - inside_out
+```{.r code-line-numbers="|2"}
+ggplot(pod, aes(year, n, fill = name)) +
+  geom_stream(, sorting = "inside_out") 
+```
+
+## Sorting - inside_out
+```{r}
+ggplot(pod, aes(year, n, fill = name)) +
+  geom_stream(sorting = "inside_out") 
+```
+
+## Extra Span
+```{.r code-line-numbers="|2-3"}
+ggplot(pod, aes(year, n, fill = name)) + 
+  geom_stream(type = "mirror", extra_span = 0.2) +
+  geom_stream(extra_span = 0.2, true_range = "none", alpha = 0.3)
+```
+
+## Extra Span
+```{r}
+ggplot(pod, aes(year, n, fill = name)) + 
+  geom_stream(type = "mirror", extra_span = 0.2) +
+  geom_stream(extra_span = 0.2, true_range = "none", alpha = 0.3)
+```
+
+## Legends
+```{.r code-line-numbers="|3"}
+ggplot(pod, aes(year, n, fill = name)) + 
+  geom_stream(type = "mirror") +
+  guides(fill = guide_legend(title = "Name"))
+```
+
+## Legends
+```{r}
+ggplot(pod, aes(year, n, fill = name)) + 
+  geom_stream(type = "mirror") +
+  guides(fill = guide_legend(title = "Name"))
+```
+
+## Legends
+```{.r code-line-numbers="|4"}
+colors <- c("#c7279c", "#a16a8b", "#7ffc25", "#e88f83", "#5ff1fe", "#5a0681", "#d7e9c8",  "#b1d9d1","#7f702a","#146875" ) 
+
+ggplot(pod, aes(year, n, fill = name)) + 
+  geom_stream(color = "black", lwd = 1, type = "mirror") +
+  scale_fill_manual(values = colors)
+```
+
+## Legends
+```{r}
+colors <- c("#c7279c", "#a16a8b", "#7ffc25", "#e88f83", "#5ff1fe", "#5a0681", "#d7e9c8",  "#b1d9d1","#7f702a","#146875" ) 
+
+ggplot(pod, aes(year, n, fill = name)) + 
+  geom_stream(color = "black", lwd = 0.25, type = "mirror") +
+  scale_fill_manual(values = colors, labels = LETTERS[1:10])
+```
+
+## Legends
+```{.r code-line-numbers="|3"}
+ggplot(pod, aes(year, n, fill = name)) + 
+  geom_stream(type = "mirror") +
+  theme(legend.position = "none")
+```
+
+## Legends
+```{r}
+ggplot(pod, aes(year, n, fill = name)) + 
+  geom_stream(type = "mirror") +
+  theme(legend.position = "none")
+```
+
+## Thank you
+
+Learn more at https://r-charts.com/evolution/ggstream/.
