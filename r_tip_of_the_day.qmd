@@ -246,12 +246,12 @@ ggplot(pod, aes(year, n, fill = name)) +
 ```
 
 ## Legends
-```{.r code-line-numbers="|4"}
+```{.r code-line-numbers="|5"}
 colors <- c("#c7279c", "#a16a8b", "#7ffc25", "#e88f83", "#5ff1fe", "#5a0681", "#d7e9c8",  "#b1d9d1","#7f702a","#146875" ) 
 
 ggplot(pod, aes(year, n, fill = name)) + 
-  geom_stream(color = "black", lwd = 1, type = "mirror") +
-  scale_fill_manual(values = colors)
+  geom_stream(color = "black", lwd = 0.25, type = "mirror") +
+  scale_fill_manual(values = colors, labels = LETTERS[1:10])
 ```
 
 ## Legends
